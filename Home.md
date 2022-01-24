@@ -82,5 +82,45 @@ Layer4, Layer5 のように、親フォルダがある時は、"parentId" に親
 
 # バイナリパート (MDIBIN)
 
-ここが一番難しいところですね。MDIBINパートから、レイヤーの画像バイナリを取り出します。MDIBIN部は、こんな感じのフォーマットになっています。
+ここが一番難しいところですね。MDIBINパートから、レイヤーの画像バイナリを取り出します。
+先程のXMLに "bin="layer0img" という箇所がありましたが、バイナリが layer0img というラベルが付けられて MDIBIN 部に保存されているので、"layer0img" をキーにシークしていきます。
 
+MDIBIN部は、こんな感じのフォーマットになっています。
+
+~~~
+[TPackHeader]
+[header0][data0]
+[header1][data1]
+[header2][data2]
+...
+~~~
+
+という、まずヘッダ (TPackHeader) があり、その後に、
+
+~~~
+#define PAC_MAX_NANE 64
+#define PAC_RESERVED 48
+
+//////////////////////////////////////////////////////////////////////////////
+// PACヘッダ (128 byte)
+//////////////////////////////////////////////////////////////////////////////
+#pragma pack (push,1)
+struct TPackerHeader
+{
+  // 4 byte
+  char identifier[4]; // 'PAC '
+
+  // 16 byte
+  DWORD chunkSize;  // 全体サイズ (ヘッダ + データ)
+  DWORD streamType; // ストリームデータタイプ (無圧縮 or ZLIB or OTHER)
+  DWORD streamSize; // ストリームサイズ
+  DWORD outSize;    // 展開後サイズ
+
+  // 48 byte
+  BYTE reserved[PAC_RESERVED]; // 予約
+
+  // 64 byte
+  char archiveName[PAC_MAX_NANE]; // アーカイブ名
+};
+#pragma pack(pop)
+~~~
