@@ -6,8 +6,7 @@ https://nattou.org/ (mdiapp+ などが公開されています
 * キャンバスやレイヤー情報をXMLで記録するMDIファイル (*.mdi)
 * レイヤーのバイナリデータを保存するMDIBINファイル (*.mdibin)
 
-の２つで１セットの画像ファイルだったんですが、扱いが面倒だったので、Packするという形で、MDPファイルにまとめました。
-というわけで、現在のMDPファイルは、
+の２つで１セットの画像ファイルだったんですが、扱いが面倒だったので、Packするという形で、MDPファイルにまとめました。"mdi packed" という感じで命名したので、決して "MediBang Paint" から取ってMDPではありません。というわけで、現在のMDPファイルは、
 * MDP Header (8 bytes)
 * MDI Part (XML format)
 * MDIBIN Part (Binary)
@@ -32,7 +31,7 @@ https://nattou.org/ (mdiapp+ などが公開されています
 
 この後、XMLパートが mdiSize 分だけ続き、その後に mdibinSize だけバイナリパートが続きます。
 
-まずはXMLパートを読み込んでみましょう。
+まずはXMLパートを読み込んでみましょう。なぜ今どきXMLフォーマットを使っているんでしょうか？ 2004～2005年辺りに実装を開始したので、許してください。
 
 ~~~
 <Mdiapp width="640" height="480" dpi="350" checkerBG="true" bgColorR="255" bgColorG="255" bgColorB="255">
