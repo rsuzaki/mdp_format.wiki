@@ -85,17 +85,21 @@ Layer4, Layer5 のように、親フォルダがある時は、"parentId" に親
 ここが一番難しいところですね。MDIBINパートから、レイヤーの画像バイナリを取り出します。
 先程のXMLに "bin="layer0img" という箇所がありましたが、バイナリが layer0img というラベルが付けられて MDIBIN 部に保存されているので、"layer0img" をキーにシークしていきます。
 
-MDIBIN部は、こんな感じのフォーマットになっています。
+MDIBIN部は、こんな感じの非常にシンプルなフォーマットになっています。
 
 ~~~
-[TPackHeader]
-[header0][data0]
-[header1][data1]
-[header2][data2]
+[TPackerHeader 0]
+[data 0]
+[TPackerHeader 1]
+[data 1]
+[TPackerHeader 2]
+[data 2]
+[TPackerHeader 3]
+[data 3]
 ...
 ~~~
 
-という、まずヘッダ (TPackHeader) があり、その後に、
+TPackHeader (128 bytes) と バイナリ (streamSize) が、対になって保存されています。
 
 ~~~
 #define PAC_MAX_NANE 64
