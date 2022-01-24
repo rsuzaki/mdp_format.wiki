@@ -31,3 +31,38 @@ https://nattou.org/
 という感じで宣言されています。DWORD は 4 byte ですね。
 
 この後、XMLパートが mdiSize 分だけ続き、その後に mdibinSize だけバイナリパートが続きます。
+
+まずはXMLパートを読み込んでみましょう。
+
+~~~
+<Mdiapp width="640" height="480" dpi="350" checkerBG="true" bgColorR="255" bgColorG="255" bgColorB="255">
+    <CreateTime time="1643012422" timeString="2022-01-24T17:20:22" />
+    <UpdateTime time="1643012432" timeString="2022-01-24T17:20:32" rev="2" />
+    <Thumb width="256" height="192" bin="thumb" />
+    <Snaps />
+    <Guides />
+    <ICCProfiles enabled="false" cmykView="false" blackPoint="true" renderingIntent="perceptual" />
+    <Animation enabled="false" showNextPrev="true" baseLayer="false" fps="24" />
+    <Layers active="5">
+        <Layer ofsx="0" ofsy="0" width="640" height="480" mode="normal" alpha="255" visible="true" protectAlpha="false" locked="false" clipping="false" masking="false" maskingType="0" id="0" draft="false" parentId="-1" flags="0" frameNum="1" name="Layer1" binType="2" bin="layer0img" type="32bpp" />
+        <Layer ofsx="0" ofsy="0" width="640" height="480" mode="normal" alpha="255" visible="true" protectAlpha="false" locked="false" clipping="false" masking="false" maskingType="0" id="1" draft="false" parentId="-1" flags="0" frameNum="1" name="Layer2" binType="2" bin="layer1img" color="FF000000" halftoneType="none" halftoneLine="60" type="8bpp" />
+        <Layer ofsx="0" ofsy="0" width="640" height="480" mode="normal" alpha="255" visible="true" protectAlpha="false" locked="false" clipping="false" masking="false" maskingType="0" id="2" draft="false" parentId="-1" flags="0" frameNum="1" name="Layer3" binType="2" bin="layer2img" color="FF000000" type="1bpp" />
+        <Layer ofsx="0" ofsy="0" width="640" height="480" mode="normal" alpha="255" visible="true" protectAlpha="false" locked="false" clipping="false" masking="false" maskingType="0" id="4" draft="false" parentId="3" flags="0" frameNum="1" name="Layer4" binType="2" bin="layer3img" type="32bpp" />
+        <Layer ofsx="0" ofsy="0" width="640" height="480" mode="normal" alpha="255" visible="true" protectAlpha="false" locked="false" clipping="false" masking="false" maskingType="0" id="5" draft="false" parentId="3" flags="0" frameNum="1" name="Layer5" binType="2" bin="layer4img" type="32bpp" />
+        <Layer ofsx="0" ofsy="0" width="640" height="480" mode="normal" alpha="255" visible="true" protectAlpha="false" locked="false" clipping="false" masking="false" maskingType="0" id="3" draft="false" parentId="-1" flags="0" frameNum="1" name="Folder1" folderOpen="true" binType="2" bin="layer5img" type="folder" />
+    </Layers>
+</Mdiapp>
+~~~
+
+* Folder1
+* * Layer5 (32bppレイヤー)
+* * Layer4 (32bppレイヤー)
+* Layer3 (1bppレイヤー)
+* Layer2 (8bppレイヤー)
+* Layer1 (32bppレイヤー)
+
+というレイヤーが存在するキャンバスのXMLパートです。見たままなので、特に説明する必要がないですね。
+
+レイヤーには "id" が振り分けられていて、これはユニークな値である必要があります。
+
+Layer4, Layer5 のように、親フォルダがある時は、"parentId" に親フォルダのIDがセットされます。
