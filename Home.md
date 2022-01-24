@@ -1,4 +1,4 @@
-MDPフォーマットは、2006年にリリースをした、mdiapp (現在はmdiapp+) で使用されている、標準画像フォーマットです。
+MDPフォーマットは、2006年にリリースをした、mdiapp (現在はmdiapp+) で使用されている、標準画像フォーマットです。mdiapp+, FireAlpaca, MediBang Paint, LayerPaint HD で使用されているフォーマットです。
 
 https://nattou.org/
 
