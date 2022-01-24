@@ -1,3 +1,5 @@
+# MDIフォーマットとは？
+
 MDPフォーマットは、2006年にリリースをした、mdiapp (現在はmdiapp+) で使用されている、標準画像フォーマットです。mdiapp+, FireAlpaca, MediBang Paint, LayerPaint HD で使用されています。残念ながらソースコードを公開するわけにはいかないので、仕様だけここに記しておこうと思います。
 
 https://nattou.org/ (mdiapp+ などが公開されています
@@ -11,7 +13,11 @@ https://nattou.org/ (mdiapp+ などが公開されています
 * MDI Part (XML format)
 * MDIBIN Part (Binary)
 
-の3パートで構成されています。MDP Headerは、
+の3パートで構成されています。
+
+# MDP Header
+
+MDP Headerは、
 
 ~~~
 #define MDIPACK_HEADER "mdipack"
@@ -30,6 +36,8 @@ https://nattou.org/ (mdiapp+ などが公開されています
 という感じで宣言されています。合計 20 bytes です。
 
 この後、XMLパートが mdiSize 分だけ続き、その後に mdibinSize だけバイナリパートが続きます。
+
+# XMLパート (MDI)
 
 まずはXMLパートを読み込んでみましょう。なぜ今どきXMLフォーマットを使っているんでしょうか？ 2004～2005年辺りに実装を開始したので、許してください。
 
@@ -68,4 +76,11 @@ Layer4, Layer5 のように、親フォルダがある時は、"parentId" に親
 
 "bin" は、MDPBINパートでバイナリを参照するためのラベルで、"binType" は (10年以上変わらず) 常に2なので気にしないでください。
 
+ちなみに、このXMLデータ部は、4バイト整合がされていません……間抜けすぎる（涙）。
+
 というわけで、続いてのMDIBINパートの解説に行きましょう。
+
+# バイナリパート (MDIBIN)
+
+ここが一番難しいところですね。MDIBINパートから、レイヤーの画像バイナリを取り出します。MDIBIN部は、こんな感じのフォーマットになっています。
+
