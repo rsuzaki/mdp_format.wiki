@@ -7,7 +7,7 @@ https://nattou.org/ (mdiapp+ などが公開されています
 * レイヤーのバイナリデータを保存するMDIBINファイル (*.mdibin)
 
 の２つで１セットの画像ファイルだったんですが、扱いが面倒だったので、Packするという形で、MDPファイルにまとめました。"mdi packed" という感じで命名したので、決して "MediBang Paint" から取ってMDPではありません。というわけで、現在のMDPファイルは、
-* MDP Header (8 bytes)
+* MDP Header (20 bytes)
 * MDI Part (XML format)
 * MDIBIN Part (Binary)
 
