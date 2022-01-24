@@ -128,3 +128,39 @@ struct TPackerHeader
 };
 #pragma pack(pop)
 ~~~
+
+TPackerHeader はこんな感じに初期化しています。
+
+~~~
+bool CPackerEncode::InitHeader( TPackerHeader& header, const char* archiveName, DWORD comp )
+{
+  // ヘッダ定義
+  header.identifier[0] = 'P';
+  header.identifier[1] = 'A';
+  header.identifier[2] = 'C';
+  header.identifier[3] = ' ';
+  header.streamType = comp;
+
+  // 予約
+  for (int i=0; i<PAC_RESERVED; i++) header.reserved[i] = 0;
+
+  // 名前（長すぎない？）
+  int sl = strlen( archiveName );
+  if (sl >= PAC_MAX_NANE) return false;
+  memset( &header.archiveName[0], 0, PAC_MAX_NANE );
+  strncpy( &header.archiveName[0], archiveName, sl );
+
+  return true;
+}
+~~~
+
+streamType は、
+~~~
+  static const DWORD COMP_NONE = 0;
+  static const DWORD COMP_ZLIB = 1;
+~~~
+となっていて、0なら無圧縮、1ならzlibで圧縮されています。
+
+# タイル化された画像データ
+
+実際に、書き込まれていくデータが問題ですね。
