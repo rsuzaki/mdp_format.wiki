@@ -29,3 +29,5 @@ https://nattou.org/
 ~~~
 
 という感じで宣言されています。DWORD は 4 byte ですね。
+
+この後、XMLパートが mdiSize 分だけ続き、その後に mdibinSize だけバイナリパートが続きます。
