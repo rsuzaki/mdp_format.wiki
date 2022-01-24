@@ -14,8 +14,8 @@ https://nattou.org/ (mdiapp+ などが公開されています
 の3パートで構成されています。MDP Headerは、
 
 ~~~
-#define MDIPACK_VER 0
 #define MDIPACK_HEADER "mdipack"
+#define MDIPACK_VER 0
 
   struct TMDIPack
   {
@@ -27,7 +27,7 @@ https://nattou.org/ (mdiapp+ などが公開されています
   };
 ~~~
 
-という感じで宣言されています。DWORD は 4 byte ですね。
+という感じで宣言されています。合計 20 bytes です。
 
 この後、XMLパートが mdiSize 分だけ続き、その後に mdibinSize だけバイナリパートが続きます。
 
