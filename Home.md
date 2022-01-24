@@ -161,6 +161,29 @@ streamType は、
 ~~~
 となっていて、0なら無圧縮、1ならzlibで圧縮されています。
 
+疑似コードで書けば、
+
+~~~
+while (true)
+{
+  // TPackerHeader を読み込む
+  TPackerHeader header;
+  Read( file, &header, sizeof(header) );
+
+  // layerBinName かどうかチェック
+  if (Find( &header.archiveName, layerBinName ))
+  {
+    // そうだったので、レイヤーを読み込み
+    ReadLayerBinary( file, &header );
+  }
+  else
+  {
+    // 違ったのでシークする
+    Seek( file, header.streamSize );
+  }
+}
+~~~
+
 # タイル化された画像データ
 
 実際に、書き込まれていくデータが問題ですね。
