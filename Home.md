@@ -125,7 +125,7 @@ struct TPackerHeader
   BYTE reserved[PAC_RESERVED]; // 予約
 
   // 64 byte
-  char archiveName[PAC_MAX_NANE]; // アーカイブ名
+  char archiveName[PAC_MAX_NANE]; // アーカイブ名 (ラベル名 "layer0img" など
 };
 #pragma pack(pop)
 ~~~
